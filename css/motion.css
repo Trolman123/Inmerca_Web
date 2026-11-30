@@ -1,0 +1,88 @@
+/* INMERCA — movimiento y microinteracciones compartidas */
+.scroll-meter{
+  position:absolute;inset:auto 0 -1px;height:2px;background:var(--accent);
+  transform:scaleX(var(--scroll-progress, 0));transform-origin:left;pointer-events:none;
+}
+
+:is(.btn-primary,.btn-invest,.btn-ghost,.nav-cta,.btn-submit,.m-menu-cta,.m-contacto .big-cta),.m-hero :is(.cta,.cta-invest){
+  transition:background-color .25s,color .25s,border-color .25s,transform .3s var(--ease),scale .25s var(--ease);
+}
+:is(.btn-primary,.btn-invest,.btn-ghost,.nav-cta,.m-hero .cta,.m-hero .cta-invest,.m-menu-cta,.m-contacto .big-cta) > span:last-child:not(:first-child){
+  transition:transform .35s var(--ease);
+}
+:is(.btn-primary,.btn-invest,.btn-ghost,.nav-cta,.m-hero .cta,.m-hero .cta-invest,.m-menu-cta,.m-contacto .big-cta):focus-visible > span:last-child:not(:first-child){transform:translateX(4px)}
+:is(.btn-primary,.btn-invest,.btn-ghost,.nav-cta,.btn-submit,.m-hero .cta,.m-hero .cta-invest,.m-menu-cta,.m-contacto .big-cta):active{scale:.98}
+.nav-links a[aria-current="location"]{opacity:1;color:#fff}
+.nav-links a[aria-current="location"]::after,.nav-links a:focus-visible::after{width:100%}
+:is(.mobile-menu,.m-menu) a[aria-current="location"]{color:var(--accent)}
+
+@media (hover:hover) and (pointer:fine){
+  :is(.btn-primary,.btn-invest,.btn-ghost,.nav-cta,.m-hero .cta,.m-hero .cta-invest,.m-menu-cta,.m-contacto .big-cta):hover > span:last-child:not(:first-child){transform:translateX(4px)}
+  .svc .svc-num,.svc .svc-num::after{transition:color .3s,transform .45s var(--ease)}
+  .svc:hover .svc-num{color:var(--accent);-webkit-text-stroke-color:transparent}
+  .svc:hover .svc-num::after{transform:scaleX(1.55);transform-origin:left}
+  :is(.m-g-card,.m-flota-card) img{transition:transform .8s var(--ease)}
+  :is(.m-g-card,.m-flota-card):hover img{transform:scale(1.035)}
+}
+
+@media (prefers-reduced-motion:no-preference){
+  /* Los elementos solo se ocultan si el observador está activo. */
+  .motion-item{
+    --enter-y:24px;
+    --enter-x:0px;
+    --enter-delay:0ms;
+    transition:opacity .58s ease var(--enter-delay),translate .75s var(--ease) var(--enter-delay);
+  }
+  .motion-item.reveal-d1,.motion-photo:nth-child(3n + 2){--enter-delay:65ms}
+  .motion-item.reveal-d2,.motion-photo:nth-child(3n){--enter-delay:130ms}
+  .motion-item.reveal-d3{--enter-delay:190ms}
+  .motion-item:is(.m-reveal,.m-svc,.m-step,.m-flota-card,.m-g-card){--enter-y:18px;--enter-delay:0ms}
+  .motion-item:is(.svc,.m-svc){--enter-x:-10px;--enter-y:16px}
+  .motion-pending:not(:focus-within){opacity:0;translate:var(--enter-x) var(--enter-y)}
+  .motion-item:focus-within{transition:none}
+  .motion-photo > img{animation:inmerca-photo-in .9s var(--ease) backwards}
+  .motion-photo.motion-pending > img{animation:none}
+  @keyframes inmerca-photo-in{from{clip-path:inset(0 0 16% 0)} to{clip-path:inset(0)}}
+
+  .motion-hero :is(.hero-kicker,.m-kicker,.hero h1 > span,.m-hero h1 > span,.hero-desc,.m-hero .desc,.hero-actions,.m-hero .cta,.m-hero .cta-invest,.hero-right,.hero-bottom-bar){
+    animation:inmerca-hero-in .76s var(--ease) backwards;
+    animation-delay:var(--intro-delay, 40ms);
+  }
+  .motion-hero :is(.hero h1,.m-hero h1) > span:nth-child(1){--intro-delay:95ms}
+  .motion-hero :is(.hero h1,.m-hero h1) > span:nth-child(2){--intro-delay:165ms}
+  .motion-hero :is(.hero h1,.m-hero h1) > span:nth-child(3){--intro-delay:235ms}
+  .motion-hero :is(.hero-desc,.m-hero .desc,.hero-right){--intro-delay:295ms}
+  .motion-hero :is(.hero-actions,.m-hero .cta,.hero-bottom-bar){--intro-delay:345ms}
+  .motion-hero .m-hero .cta-invest{--intro-delay:405ms}
+  .motion-hero :is(.hero-actions:focus-within,.m-hero a:focus-visible){animation:none}
+  @keyframes inmerca-hero-in{from{opacity:0;translate:0 22px} to{opacity:1;translate:0 0}}
+
+  .motion-hero .hero-media img{animation:inmerca-cover-in 1.5s var(--ease) backwards}
+  .motion-hero .m-hero > img{animation:inmerca-cover-in 1.5s var(--ease) backwards}
+  @keyframes inmerca-cover-in{from{transform:scale(1.13)}}
+  @media (min-width:721px) and (pointer:fine){
+    .hero-media img{transform:scale(1.08);translate:0 var(--hero-shift, 0px)}
+  }
+
+  .mobile-menu.open > a,.m-menu.open .m-menu-links > a,.m-menu.open .m-menu-cta{
+    animation:inmerca-menu-in .5s var(--ease) backwards;
+    animation-delay:var(--menu-delay, 65ms);
+  }
+  .mobile-menu > a:nth-child(2),.m-menu-links > a:nth-child(2){--menu-delay:100ms}
+  .mobile-menu > a:nth-child(3),.m-menu-links > a:nth-child(3){--menu-delay:135ms}
+  .mobile-menu > a:nth-child(4),.m-menu-links > a:nth-child(4){--menu-delay:170ms}
+  .mobile-menu > a:nth-child(5),.m-menu-links > a:nth-child(5){--menu-delay:205ms}
+  .mobile-menu > a:nth-child(6),.m-menu-links > a:nth-child(6){--menu-delay:240ms}
+  .m-menu-cta{--menu-delay:270ms}
+  .mobile-menu.open > a:focus-visible,.m-menu.open a:focus-visible{animation:none}
+  @keyframes inmerca-menu-in{from{opacity:0;translate:-14px 0} to{opacity:1;translate:0 0}}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  :is(.intro-image,.svc,.flota-grid > div,.galeria-mosaic > div,.m-g-card,.m-flota-card,.m-img-block):is(:hover,:active) img,
+  :is(.btn-primary,.btn-invest,.btn-ghost,.nav-cta,.btn-submit,.m-hero .cta,.m-hero .cta-invest,.m-menu-cta,.m-contacto .big-cta){transform:none;scale:1}
+  :is(.btn-primary,.btn-invest,.btn-ghost,.nav-cta,.m-hero .cta,.m-hero .cta-invest,.m-menu-cta,.m-contacto .big-cta):is(:hover,:focus-visible) > span:last-child:not(:first-child),
+  .svc:hover .svc-num::after{transform:none}
+}

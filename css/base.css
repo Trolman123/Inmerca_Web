@@ -1,0 +1,57 @@
+/* INMERCA — Base: tipografía local, tokens y reset compartidos */
+@font-face{font-family:Matter;src:url('../TIPOGRAF%C3%8DAS/web/Matter-Light.woff2') format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:Matter;src:url('../TIPOGRAF%C3%8DAS/web/Matter-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Matter;src:url('../TIPOGRAF%C3%8DAS/web/Matter-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Matter;src:url('../TIPOGRAF%C3%8DAS/web/Matter-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Matter;src:url('../TIPOGRAF%C3%8DAS/web/Matter-Heavy.woff2') format('woff2');font-weight:800;font-display:swap}
+:root{
+  --bg:#07080A;
+  --bg2:#0E1013;
+  --bg3:#13151A;
+  --bg4:#1A1D23;
+  --line:rgba(255,255,255,0.08);
+  --line2:rgba(255,255,255,0.14);
+  --text:#F2F3F4;
+  --muted:#9AA0A8;
+  --muted2:#6B7280;
+  --steel:#8B9098;
+  --accent:#FF3B14;
+  --accent2:#E8451A;
+  --max:1440px;
+  --pad:32px;
+  --ease:cubic-bezier(0.16,1,0.3,1);
+  --font-body:Matter,system-ui,sans-serif;
+  --font-display:var(--font-body);
+  --font-label:var(--font-body);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-body);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:auto}
+button,input,select,textarea{font:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+h1,h2{overflow-wrap:anywhere}
+.container{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.hair{height:1px;background:var(--line)}
+
+/* LOGO */
+.logo{display:inline-flex;align-items:center}
+.logo-img{height:30px;width:auto;display:block;object-fit:contain}
+.logo-img--footer{height:34px}
+@media(max-width:720px){.logo-img{height:26px}}
+/* LANG SWITCH */
+.lang-switch{display:flex;align-items:center;gap:4px;font-family:var(--font-label);font-size:10px;letter-spacing:0.14em;text-transform:uppercase}
+.lang-switch button{background:transparent;border:1px solid transparent;color:rgba(255,255,255,0.55);padding:6px 9px;cursor:pointer;transition:all .2s;line-height:1}
+.lang-switch button:hover{color:#fff;border-color:rgba(255,255,255,0.14)}
+.lang-switch button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.lang-switch span{color:rgba(255,255,255,0.25);font-size:10px}
+.m-lang-switch{margin-top:16px;display:flex;align-items:center;gap:8px;font-family:var(--font-label);font-size:11px;letter-spacing:0.14em}
+.m-lang-switch button{flex:1;padding:12px;border:1px solid var(--line);background:transparent;color:var(--muted);letter-spacing:0.12em}
+.m-lang-switch button.active{background:var(--accent);border-color:var(--accent);color:#fff}
